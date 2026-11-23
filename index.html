@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee with Shivani | Sacred Journeys. Deep Conversations.</title>
+<meta name="description" content="Coffee with Shivani: real journeys, deep conversations and conscious manifestation with Shivani Vithlani. Watch the episodes, search every video, or apply to be a guest on the podcast.">
+<link rel="canonical" href="https://coffeewithshivani.com.au/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coffee with Shivani">
+<meta property="og:description" content="Where sacred journeys meet extraordinary minds. Episodes, shorts and guest bookings.">
+<meta property="og:url" content="https://coffeewithshivani.com.au/">
+<meta property="og:image" content="https://coffeewithshivani.com.au/assets/og.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<!-- STAGING: remove the robots line below when this version replaces the live site -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%230a0a0a' stroke='%23ff8c1a' stroke-width='5'/%3E%3Cpath d='M42 22a14 14 0 1 0 0 20' fill='none' stroke='%23ff8c1a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111110;--card:#121211;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --text:#f1ede6;--soft:#c9c3ba;--mute:#8b857c;--dim:rgba(241,237,230,.22);
+  --acc:#ff8c1a;--acc2:#ffa648;--ink:#0a0a0a;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --wrap:1200px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.m{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.acc{color:var(--acc)}
+.mute{color:var(--mute)}
+::selection{background:var(--acc);color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.55rem;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line2);transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);white-space:nowrap;cursor:pointer;background:none}
+.btn:hover{transform:translateY(-2px);border-color:var(--text)}
+.btn.y{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.btn.y:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn .ar{transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:72px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:24px;max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo svg{width:40px;height:40px;flex:none}
+.logo span{font-size:.95rem;line-height:1.05}
+.hdr-nav{display:flex;gap:26px;margin:0 auto}
+.hdr-nav a{font-size:.92rem;color:var(--soft);position:relative;padding:6px 0;transition:color .2s}
+.hdr-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.hdr-nav a:hover,.hdr-nav a.on{color:var(--text)}
+.hdr-nav a.on::after{transform:scaleX(1)}
+.hdr .btn{height:44px;padding:0 22px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;padding:150px 0 0;overflow:hidden}
+.hero-ring{position:absolute;right:-12vw;top:50%;width:min(78vw,980px);aspect-ratio:1;transform:translateY(-54%);opacity:.07;pointer-events:none}
+.hero-ring svg{width:100%;height:100%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-photo{position:absolute;right:max(2vw,calc((100vw - var(--wrap))/2 - 10px));bottom:250px;width:min(36vw,470px);pointer-events:none;z-index:1}
+.hero-photo img{width:100%;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%);filter:saturate(.95) contrast(1.02)}
+.hero-photo::before{content:"";position:absolute;inset:12% 6% 8%;background:radial-gradient(closest-side,rgba(255,140,26,.32),transparent);filter:blur(30px);z-index:-1}
+.hero .wrap{position:relative;z-index:2}
+.kick{display:flex;align-items:center;gap:12px;color:var(--soft)}
+.kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(255,140,26,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,140,26,0)}100%{box-shadow:0 0 0 0 rgba(255,140,26,0)}}
+.hero h1{font-size:clamp(3.2rem,8.4vw,7.6rem);line-height:.98;letter-spacing:-.055em;font-weight:500;margin:28px 0 34px;max-width:11ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero.go h1 .ln>span{transform:none}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.1s}.hero h1 .ln:nth-child(3)>span{transition-delay:.2s}
+.rot{position:relative;display:inline-block;color:var(--acc)}
+.rot .w{display:inline-block;transition:transform .55s var(--ease),opacity .55s var(--ease)}
+.rot .w.out{transform:translateY(-60%);opacity:0}
+.rot .w.pre{transform:translateY(60%);opacity:0;transition:none}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:30px;max-width:600px}
+.hero-sub{max-width:520px;color:var(--soft);font-size:1.08rem}
+.hero-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.latest{display:flex;align-items:center;gap:14px;height:64px;padding:0 26px 0 10px;border-radius:999px;border:1px solid var(--line2);background:rgba(10,10,10,.6);backdrop-filter:blur(6px);transition:border-color .25s}
+.latest:hover{border-color:var(--acc)}
+.latest .pl{width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none}
+.latest .pl svg{width:14px;fill:var(--ink);margin-left:3px}
+.latest small{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.latest b{display:block;font-weight:600;font-size:1rem}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.eq i{width:3px;background:var(--acc);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){height:5px}.eq i:nth-child(2){height:11px;animation-delay:.2s}.eq i:nth-child(3){height:7px;animation-delay:.4s}
+@keyframes eq{50%{transform:scaleY(.35)}}
+.eq i{transform-origin:bottom}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border-top:1px solid var(--line);position:relative;z-index:2;background:linear-gradient(transparent,var(--bg) 40%)}
+.stat{padding:38px 20px 40px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat-v{font-size:clamp(2.6rem,5.4vw,4.4rem);font-weight:500;letter-spacing:-.05em;line-height:1}
+.stat-l{margin-top:12px;font-weight:600}
+.stat .m{margin-top:6px;color:var(--mute);font-size:.66rem}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:20px 0;position:relative;z-index:2;background:var(--bg)}
+.ticker-in{display:inline-flex;animation:tick 70s linear infinite}
+.ticker:hover .ticker-in{animation-play-state:paused}
+.ticker a{font-size:1.15rem;color:var(--soft);display:inline-flex;align-items:center;transition:color .2s}
+.ticker a:hover{color:var(--text)}
+.ticker a::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);margin:0 30px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding:120px 0;position:relative}
+.bt{border-top:1px solid var(--line)}
+.sec-l{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:26px}
+.sec-l .n{color:var(--acc);font-weight:700}
+.sec-l .bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.sec-l .bars i{width:3px;background:var(--acc)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+h2.big{font-size:clamp(2.5rem,5.6vw,4.9rem);font-weight:500;letter-spacing:-.05em;line-height:1.02}
+h2.big em,.statement em{font-style:normal;color:var(--acc)}
+.lede{color:var(--soft);max-width:430px}
+
+/* episodes */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 22px}
+.ep{display:block}
+.cover{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#1a1a19}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.ep:hover .cover img{transform:scale(1.05)}
+.cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+.cv-tag{position:absolute;left:14px;top:14px;background:var(--acc);color:var(--ink);padding:5px 9px;border-radius:4px;font-weight:700;font-size:.62rem;z-index:1}
+.cv-dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.78);padding:4px 8px;border-radius:4px;font-size:.66rem;z-index:1}
+.cv-play{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;background:var(--acc);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .35s var(--ease),opacity .35s;z-index:1}
+.cv-play svg{width:18px;fill:var(--ink);margin-left:4px}
+.ep:hover .cv-play{transform:none;opacity:1}
+.ep-meta{margin-top:18px;color:var(--mute);font-size:.66rem}
+.ep-guest{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;letter-spacing:-.04em;margin-top:8px;line-height:1.1}
+.ep-title{color:var(--soft);margin-top:8px;font-size:1.02rem;line-height:1.4}
+.ep-go{margin-top:14px;color:var(--acc);font-weight:700;font-size:.68rem;display:inline-flex;gap:8px}
+.ep:hover .ep-go .ar{transform:translateX(4px)}
+.ep-go .ar{transition:transform .25s}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 2.4fr;gap:40px}
+.statement{font-size:clamp(1.9rem,3.6vw,3.15rem);font-weight:500;letter-spacing:-.04em;line-height:1.12}
+.why-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px;color:var(--soft)}
+.why-cols p+p{margin-top:16px}
+.sign{margin-top:46px;display:flex;align-items:center;gap:18px}
+.sign img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#222}
+.sign b{display:block;font-weight:600}
+
+/* search */
+.search-bar{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line2);padding:12px 0 22px;margin-top:10px}
+.search-bar svg{width:24px;flex:none;stroke:var(--acc)}
+.search-bar input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em}
+.search-bar input::placeholder{color:#4a4741}
+.search-bar .m{color:var(--mute);text-align:right;font-size:.62rem;line-height:1.5}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 40px}
+.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:none;cursor:pointer;font-size:.88rem;color:var(--soft);transition:all .2s}
+.chip:hover{border-color:var(--text);color:var(--text)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
+.res-h{color:var(--mute);margin-bottom:10px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .25s;border-radius:4px}
+.row:hover{background:rgba(255,255,255,.035)}
+.row:hover .row-t{color:var(--acc)}
+.row .m.t{color:var(--acc);font-weight:700}
+.row-t{font-size:1.2rem;letter-spacing:-.02em;transition:color .2s}
+.row-s{color:var(--mute);font-size:.86rem;margin-top:3px}
+.row .go{color:var(--mute);font-size:.66rem}
+.row.hide{display:none}
+.empty{padding:28px 8px;color:var(--mute)}
+
+/* listen */
+.lines{font-size:clamp(2.2rem,5.4vw,4.7rem);font-weight:500;letter-spacing:-.05em;line-height:1.06}
+.lines .l{display:block;color:var(--dim);transition:color .6s var(--ease)}
+.lines .l.on{color:var(--text)}
+.lines .l em{font-style:normal;transition:color .6s}
+.lines .l.on em{color:var(--acc)}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}
+.plat{border:1px solid var(--line2);border-radius:14px;padding:26px 28px 34px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;transition:transform .35s var(--ease),border-color .3s,background .3s}
+.plat:hover{transform:translateY(-6px);border-color:var(--text)}
+.plat-top{display:flex;justify-content:space-between;color:var(--mute)}
+.plat-n{font-size:clamp(1.6rem,2.3vw,2rem);letter-spacing:-.04em;font-weight:500;margin-top:40px}
+.plat:hover .plat-n{color:var(--acc)}
+.plat.y{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.plat.y .plat-top{color:rgba(10,10,10,.65)}
+.plat.y:hover .plat-n{color:var(--ink)}
+
+/* carousel */
+.car-wrap{position:relative}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;cursor:grab}
+.car::-webkit-scrollbar{display:none}
+.car.drag{cursor:grabbing;scroll-snap-type:none}
+.car.drag *{pointer-events:none}
+.fc{flex:0 0 calc((100% - 54px)/3.6);scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s}
+.fc:hover{border-color:var(--line2)}
+.fc.hide{display:none}
+.fc-img{aspect-ratio:4/4.4;overflow:hidden;position:relative}
+.fc-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .7s var(--ease)}
+.fc:hover .fc-img img{transform:scale(1.05)}
+.fc-img::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--card))}
+.fc-body{padding:4px 22px 0;flex:1}
+.fc-top{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:600}
+.fc-top .m{color:var(--acc);font-weight:700;font-size:.62rem}
+.fc-h{font-size:1.25rem;font-weight:600;letter-spacing:-.03em;line-height:1.22;margin-top:12px}
+.fc-foot{display:flex;justify-content:space-between;padding:18px 22px 20px;margin-top:20px;border-top:1px solid var(--line);font-size:.64rem;color:var(--mute)}
+.fc-foot .y{color:var(--acc);font-weight:700}
+.car-ctl{display:flex;align-items:center;gap:18px;margin-top:34px}
+.prog{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:10%;transition:width .3s,left .15s}
+.car-n{color:var(--mute);min-width:70px;text-align:right}
+.circ{width:50px;height:50px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;transition:all .25s}
+.circ:hover{border-color:var(--text);background:var(--text);color:var(--ink)}
+.circ:disabled{opacity:.3;pointer-events:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+
+/* globe */
+.globe-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:start}
+.globe-box{position:relative;aspect-ratio:1;max-width:620px;width:100%;margin:0 auto;touch-action:none;cursor:grab}
+.globe-box:active{cursor:grabbing}
+.globe-box canvas{width:100%;height:100%;display:block}
+.globe-ctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.globe-ctl .circ{width:44px;height:44px}
+.globe-ctl .btn{height:44px;padding:0 18px;font-size:.88rem}
+.globe-ctl .m{color:var(--mute)}
+.city-chips{display:flex;flex-wrap:wrap;gap:10px}
+.place-k{margin-top:34px;color:var(--mute)}
+.place-n{font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:8px}
+.place-st{display:flex;gap:40px;margin-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.place-st b{display:block;font-size:2.2rem;font-weight:500;letter-spacing:-.04em;line-height:1}
+.place-st b.y{color:var(--acc)}
+.place-st .m{color:var(--mute);font-size:.6rem;margin-top:8px;display:block}
+.place-list a{display:grid;grid-template-columns:70px 1fr 20px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.place-list a:hover b{color:var(--acc)}
+.place-list .m{color:var(--mute);font-size:.62rem}
+.place-list b{display:block;font-weight:600;transition:color .2s}
+.place-list span{color:var(--mute);font-size:.88rem;line-height:1.35;display:block}
+.place-list i{color:var(--acc);font-style:normal}
+.place-note{color:var(--mute);font-size:.8rem;margin-top:16px}
+
+/* band */
+.band{background:var(--acc);color:var(--ink);overflow:hidden}
+.band .sec-l,.band .sec-l .n{color:rgba(10,10,10,.7)}
+.band-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.band h2{font-size:clamp(2.6rem,5.4vw,4.6rem);font-weight:500;letter-spacing:-.05em;line-height:1.02}
+.band p{max-width:420px;margin-top:22px;font-size:1.05rem}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.qchip{border:1px solid rgba(10,10,10,.3);background:none;border-radius:999px;padding:8px 14px;font-size:.82rem;cursor:pointer;text-align:left;transition:all .2s}
+.qchip:hover{border-color:var(--ink)}
+.qchip.on{background:var(--ink);color:var(--acc);border-color:var(--ink)}
+.band .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn.dk{background:var(--ink);color:var(--acc);border-color:var(--ink)}
+.btn.dk:hover{background:#222}
+.btn.ol{border-color:rgba(10,10,10,.4);color:var(--ink)}
+.btn.ol:hover{border-color:var(--ink)}
+.devices{position:relative;height:520px}
+.dev{position:absolute;background:var(--ink);color:var(--text);border-radius:18px;box-shadow:0 40px 80px -20px rgba(70,30,0,.55);display:flex;flex-direction:column;justify-content:center;padding:34px;overflow:hidden}
+.dev .logo-s{position:absolute;top:20px;left:22px;width:26px}
+.dev .tag{position:absolute;top:24px;right:22px;font-size:.5rem;color:var(--acc)}
+.dev .by{position:absolute;bottom:20px;font-size:.5rem;color:var(--mute)}
+.dev q{quotes:none;font-weight:600;letter-spacing:-.035em;line-height:1.12;transition:opacity .35s}
+.dev q.fade{opacity:0}
+.dev.lap{left:0;bottom:30px;width:66%;aspect-ratio:16/10.4;animation:float 7s ease-in-out infinite}
+.dev.lap q{font-size:clamp(1.2rem,2.1vw,1.85rem);max-width:80%}
+.dev.lap .by{left:34px}
+.dev.ph{right:0;top:0;width:31%;aspect-ratio:9/19;border-radius:28px;align-items:center;text-align:center;padding:26px 18px;animation:float 7s ease-in-out -3.5s infinite}
+.dev.ph q{font-size:clamp(.9rem,1.35vw,1.2rem)}
+.dev.ph .by{left:0;right:0;text-align:center}
+.dev.ph .logo-s{left:50%;transform:translateX(-50%);top:26px}
+.dev.ph .rule{width:22px;height:2px;background:var(--acc);margin-bottom:16px}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+/* wall */
+.wall-grid{columns:3;column-gap:18px}
+.note{break-inside:avoid;border:1px solid rgba(255,140,26,.32);border-radius:14px;padding:24px 26px;margin-bottom:18px;background:linear-gradient(180deg,rgba(255,140,26,.05),transparent 60%);transition:transform .35s var(--ease),border-color .3s}
+.note:hover{transform:translateY(-4px);border-color:var(--acc)}
+.note-top{display:flex;justify-content:flex-end;color:var(--acc);font-size:.58rem;font-weight:700;margin-bottom:10px}
+.note p{font-size:1.12rem;line-height:1.45;letter-spacing:-.01em}
+.note .who{margin-top:16px;color:var(--acc);font-size:.64rem;font-weight:700}
+.note .on-ep{color:var(--mute);font-size:.8rem;margin-top:4px}
+.wall-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* guest */
+.guest{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.steps{margin-top:40px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step .m{color:var(--acc);font-weight:700;padding-top:4px}
+.step b{font-weight:600;font-size:1.1rem}
+.step span{color:var(--mute);display:block;font-size:.95rem}
+form.gf{border:1px solid var(--line2);border-radius:18px;padding:34px;background:var(--card)}
+.gf .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.fld label{color:var(--mute);font-size:.66rem}
+.fld input,.fld select,.fld textarea{background:#0d0d0c;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;outline:0;transition:border-color .2s;font-size:1rem;width:100%}
+.fld textarea{min-height:120px;resize:vertical}
+.fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--acc)}
+.fld.bad input,.fld.bad textarea{border-color:#ff5a4d}
+.gf .btn{width:100%;justify-content:center;height:54px;margin-top:6px}
+.gf .fine{color:var(--mute);font-size:.8rem;margin-top:12px;text-align:center}
+.ok{display:none;text-align:center;padding:50px 10px}
+.ok b{font-size:1.8rem;letter-spacing:-.03em;font-weight:500;display:block;margin-bottom:10px}
+form.sent .flds{display:none}
+form.sent .ok{display:block}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:110px 0 30px}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;align-items:end;padding-bottom:80px;border-bottom:1px solid var(--line)}
+.foot h2{font-size:clamp(3rem,7vw,6.4rem);font-weight:500;letter-spacing:-.06em;line-height:.98}
+.foot h2 em{font-style:normal;color:var(--acc)}
+.foot-sup b{display:block;font-weight:600;margin-bottom:6px}
+.foot-sup p{color:var(--mute);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:30px;padding:60px 0}
+.cols h4{color:var(--mute);font-weight:400;margin-bottom:18px}
+.cols a{display:block;color:var(--soft);padding:5px 0;transition:color .2s}
+.cols a:hover{color:var(--acc)}
+.cols .nx{font-size:1.65rem;letter-spacing:-.04em;line-height:1.1;font-weight:500;margin-bottom:14px}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:26px;border-top:1px solid var(--line);color:var(--mute);font-size:.62rem;flex-wrap:wrap}
+.foot-bot a:hover{color:var(--acc)}
+.top-btn{position:fixed;right:28px;bottom:28px;z-index:40;width:58px;height:58px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,10,10,.8);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(20px);transition:all .35s var(--ease);pointer-events:none}
+.top-btn.show{opacity:1;transform:none;pointer-events:auto}
+.top-btn:hover{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hdr-nav{gap:18px}.hdr-nav a{font-size:.86rem}
+  .fc{flex-basis:calc((100% - 36px)/2.6)}
+  .plats{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .wrap{padding:0 24px}
+  .hdr-nav{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:rgba(10,10,10,.97);backdrop-filter:blur(14px);padding:10px 24px 26px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .3s var(--ease);margin:0}
+  .hdr-nav.open{transform:none;opacity:1;pointer-events:auto}
+  .hdr-nav a{font-size:1.25rem;padding:14px 0;border-bottom:1px solid var(--line)}
+  .hdr-nav a::after{display:none}
+  .burger{display:block;margin-left:auto}
+  .hdr .btn{display:none}
+  .hero{padding-top:110px;min-height:0;display:flex;flex-direction:column}
+  .hero-txt{order:1}
+  .hero-photo{order:2;position:relative;right:auto;bottom:auto;width:min(78vw,360px);margin:36px auto -30px}
+  .hero-st{order:3;width:100%}
+  .ticker{order:4}
+  .hero-ring{right:-40vw;top:34%;width:130vw}
+  .stats{margin-top:40px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr;gap:0}
+  .why-cols{grid-template-columns:1fr;gap:16px}
+  .globe-grid{grid-template-columns:1fr}
+  .band-grid{grid-template-columns:1fr}
+  .devices{height:420px;max-width:560px;width:100%;margin:10px auto 0}
+  .wall-grid{columns:2}
+  .guest{grid-template-columns:1fr;gap:40px}
+  .foot-top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .sec{padding:84px 0}
+  .hero h1{font-size:15.5vw}
+  .hero-row{flex-direction:column;align-items:flex-start;gap:26px}
+  .stats{grid-template-columns:1fr}
+  .stat+.stat{border-left:0;border-top:1px solid var(--line)}
+  .stat{padding:28px 10px}
+  .grid3{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:6px;padding:18px 4px}
+  .row .go{display:none}
+  .search-bar .m{display:none}
+  .plats{grid-template-columns:1fr;gap:12px}
+  .plat{min-height:140px}
+  .fc{flex-basis:78%}
+  .devices{height:330px}
+  .dev{padding:22px}
+  .dev .logo-s{width:20px;top:14px;left:16px}
+  .dev.lap{width:74%;padding:40px 18px 30px}
+  .dev.lap .tag{display:none}
+  .dev.lap q{font-size:1rem;max-width:68%}
+  .dev.lap .by{left:18px;bottom:12px}
+  .dev.ph{width:38%;padding:20px 12px}
+  .dev.ph q{font-size:.82rem}
+  .dev.ph .logo-s{top:18px}
+  .wall-grid{columns:1}
+  .gf .two{grid-template-columns:1fr;gap:0}
+  form.gf{padding:24px}
+  .cols{grid-template-columns:1fr 1fr;gap:26px}
+  .cols>div:last-child{grid-column:1/-1}
+  .foot-bot{flex-direction:column;align-items:flex-start}
+  .top-btn{right:16px;bottom:16px;width:50px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Coffee with Shivani, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#f1ede6" stroke-width="3.2"/><path d="M41.5 23.2a13 13 0 1 0 0 17.6" fill="none" stroke="#ff8c1a" stroke-width="6.4" stroke-linecap="round"/></svg>
+      <span>Coffee with<br>Shivani</span>
+    </a>
+    <nav class="hdr-nav" id="nav" aria-label="Main">
+      <a href="#top" class="on">Home</a>
+      <a href="#why">About</a>
+      <a href="#new">Episodes</a>
+      <a href="#search">Search</a>
+      <a href="#moments">Shorts</a>
+      <a href="#map">Journeys</a>
+      <a href="#wall">The wall</a>
+      <a href="#guest">Be a guest</a>
+    </nav>
+    <a class="btn y" href="https://www.youtube.com/@coffeewithshivani?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-ring" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="9"/><path d="M134 66a48 48 0 1 0 0 68" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/></svg>
+  </div>
+  <div class="hero-photo" aria-hidden="true"><img src="assets/shivani-cutout.webp" alt=""></div>
+  <div class="wrap hero-txt">
+    <p class="kick m">Sacred journeys · deep conversations · new on YouTube</p>
+    <h1 aria-label="Coffee with extraordinary founders, seekers, doctors and storytellers.">
+      <span class="ln"><span>Coffee with</span></span>
+      <span class="ln"><span>extraordinary</span></span>
+      <span class="ln"><span><span class="rot" id="rot"><span class="w">founders.</span></span></span></span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-sub rv">How extraordinary people think, what they have lived through, and what the rest of us can learn from it. Real journeys, deep conversations and conscious manifestation, one cup at a time, with Shivani Vithlani.</p>
+      <div class="hero-cta rv" style="--d:.1s">
+        <a class="latest" href="https://www.youtube.com/watch?v=yy5_ZK1OROk" target="_blank" rel="noopener">
+          <span class="pl"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>
+          <span><small class="m"><span class="eq"><i></i><i></i><i></i></span>Latest episode</small><b>Ankit Karwar</b></span>
+        </a>
+        <a class="btn y" href="#new">All episodes <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-st">
+    <div class="stats">
+      <div class="stat"><div class="stat-v" data-to="1" data-suf="K+">0</div><div class="stat-l">Subscribers</div><div class="m">YouTube · @coffeewithshivani</div></div>
+      <div class="stat"><div class="stat-v" data-to="22" data-suf="K+">0</div><div class="stat-l">Views</div><div class="m">Across episodes &amp; shorts</div></div>
+      <div class="stat"><div class="stat-v" data-to="57">0</div><div class="stat-l">Videos</div><div class="m">And counting</div></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+</section>
+
+<!-- 01 NEW -->
+<section class="sec" id="new">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-l m rv"><span class="n">01</span><span class="bars"><i style="height:5px"></i><i style="height:12px"></i><i style="height:8px"></i></span>New on the channel · straight from YouTube</p>
+        <h2 class="big rv" style="--d:.05s">New on the <em>channel.</em></h2>
+      </div>
+      <a class="btn y rv" href="https://www.youtube.com/@coffeewithshivani/videos" target="_blank" rel="noopener">All episodes <span class="ar">→</span></a>
+    </div>
+    <div class="grid3" id="eps"></div>
+  </div>
+</section>
+
+<!-- 02 WHY -->
+<section class="sec bt" id="why">
+  <div class="wrap why">
+    <p class="sec-l m rv" style="align-self:start"><span class="n">02</span>Why I do this</p>
+    <div>
+      <p class="statement rv">I sit with extraordinary people to find out <em>what they have learned</em> that the rest of us are still searching for.</p>
+      <div class="why-cols">
+        <p class="rv" style="--d:.05s">Life isn't meant to be observed from the sidelines. It's meant to be experienced deeply. So I take you along on real journeys, from the high-altitude stillness of the Kailash Mansarovar Yatra to the everyday moments that test, ground and awaken us.</p>
+        <div class="rv" style="--d:.12s"><p>Alongside them, we explore manifestation and spiritual growth, not as theory, but as a practical way to align your mindset, energy and actions. And because wisdom lives everywhere, this is also a seat at the table with doctors, founders, teachers and seekers.</p><p>Whether you want inspiration, grounded spiritual insight or simply a meaningful conversation: welcome aboard.</p></div>
+      </div>
+      <div class="sign rv" style="--d:.18s"><img src="assets/shivani.webp" alt="Shivani Vithlani"><div><b>Shivani Vithlani</b><span class="m mute">Host · Coffee with Shivani</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SEARCH -->
+<section class="sec bt" id="search">
+  <div class="wrap">
+    <p class="sec-l m rv"><span class="n">03</span>Ask anything</p>
+    <h2 class="big rv" style="--d:.05s">Every journey and every <em>conversation,</em><br>searchable.</h2>
+    <div class="search-bar rv" style="--d:.1s">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Try: Mahadev, real estate, Garba, stress" aria-label="Search every video" autocomplete="off">
+      <span class="m" id="qcount">57 videos<br>indexed</span>
+    </div>
+    <div class="chips rv" style="--d:.14s" id="qchips"></div>
+    <p class="res-h m" id="resh">Start anywhere</p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<!-- 04 LISTEN -->
+<section class="sec bt" id="listen">
+  <div class="wrap">
+    <p class="sec-l m rv"><span class="n">04</span>Watch, follow or subscribe</p>
+    <p class="lines" id="lines">
+      <span class="l">Journeys to <em>wake</em> you up.</span>
+      <span class="l">Conversations to <em>slow</em> you down.</span>
+      <span class="l">Shorts to <em>carry</em> you through the day.</span>
+    </p>
+    <div class="plats">
+      <a class="plat rv" href="https://www.instagram.com/shivani_vithlani/" target="_blank" rel="noopener"><div class="plat-top m"><span>Follow on</span><span>↗</span></div><div class="plat-n">Instagram</div></a>
+      <a class="plat rv" style="--d:.06s" href="https://www.youtube.com/@coffeewithshivani/shorts" target="_blank" rel="noopener"><div class="plat-top m"><span>Watch the</span><span>↗</span></div><div class="plat-n">Shorts</div></a>
+      <a class="plat rv" style="--d:.12s" href="https://www.youtube.com/@coffeewithshivani?sub_confirmation=1" target="_blank" rel="noopener"><div class="plat-top m"><span>Never miss one</span><span>↗</span></div><div class="plat-n">Subscribe</div></a>
+      <a class="plat y rv" style="--d:.18s" href="https://www.youtube.com/@coffeewithshivani" target="_blank" rel="noopener"><div class="plat-top m"><span>Watch on</span><span>↗</span></div><div class="plat-n">YouTube</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 MOMENTS -->
+<section class="sec bt" id="moments">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-l m rv"><span class="n">05</span>Shorts from Shivani</p>
+        <h2 class="big rv" style="--d:.05s">Moments between <em>episodes.</em></h2>
+      </div>
+      <div class="tabs rv" id="ftabs"></div>
+    </div>
+    <div class="car-wrap rv">
+      <div class="car" id="car"></div>
+      <div class="car-ctl">
+        <div class="prog"><i id="prog"></i></div>
+        <span class="car-n m" id="carn">1 / 14</span>
+        <button class="circ" id="prev" aria-label="Previous">←</button>
+        <button class="circ" id="next" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 GLOBE -->
+<section class="sec bt" id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-l m rv"><span class="n">06</span>Journey globe</p>
+        <h2 class="big rv" style="--d:.05s">Stories from around <em>the world.</em></h2>
+      </div>
+      <p class="lede rv" style="--d:.1s">Drag to spin. Pick a place to see the episodes and shorts that take you there.</p>
+    </div>
+    <div class="globe-grid">
+      <div class="rv">
+        <div class="globe-box" id="globe"><canvas id="gcv" aria-label="Interactive globe of places featured on the channel" role="img"></canvas></div>
+        <div class="globe-ctl"><button class="circ" id="gzo" aria-label="Zoom out">−</button><button class="circ" id="gzi" aria-label="Zoom in">+</button><button class="btn" id="ghome">Back to Kailash</button><span class="m">Drag to spin</span></div>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <div class="city-chips" id="cities"></div>
+        <p class="place-k m" id="pk"></p>
+        <p class="place-n" id="pn"></p>
+        <div class="place-st"><div><b id="pe">0</b><span class="m">Episodes</span></div><div><b class="y" id="ps">0</b><span class="m">Shorts</span></div></div>
+        <div class="place-list" id="pl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BAND -->
+<section class="sec band" id="studio">
+  <div class="wrap band-grid">
+    <div>
+      <p class="sec-l m rv"><span class="n">07</span>Wallpapers</p>
+      <h2 class="rv" style="--d:.05s">Take the blessing home.</h2>
+      <p class="rv" style="--d:.1s">Shivani's lines as free phone and laptop wallpapers. Pick a line below, then download it in one tap.</p>
+      <div class="qchips rv" style="--d:.14s" id="qcs"></div>
+      <div class="btns rv" style="--d:.18s"><button class="btn dk" id="dlp">Phone wallpaper <span class="ar">↓</span></button><button class="btn ol" id="dll">Laptop wallpaper <span class="ar">↓</span></button></div>
+    </div>
+    <div class="devices rv" style="--d:.1s" aria-hidden="true">
+      <div class="dev lap"><svg class="logo-s" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="#f1ede6" stroke-width="4"/><path d="M41.5 23.2a13 13 0 1 0 0 17.6" fill="none" stroke="#ff8c1a" stroke-width="7" stroke-linecap="round"/></svg><span class="tag m">Coffee with Shivani</span><q id="ql"></q><span class="by m">Shivani Vithlani</span></div>
+      <div class="dev ph"><svg class="logo-s" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="#f1ede6" stroke-width="4"/><path d="M41.5 23.2a13 13 0 1 0 0 17.6" fill="none" stroke="#ff8c1a" stroke-width="7" stroke-linecap="round"/></svg><span class="rule"></span><q id="qp"></q><span class="by m">Shivani Vithlani</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WALL -->
+<section class="sec bt" id="wall">
+  <div class="wrap">
+    <p class="sec-l m rv"><span class="n">08</span>The wall</p>
+    <h2 class="big rv" style="--d:.05s">What did an episode <em>change</em> for you?</h2>
+    <p class="lede rv" style="--d:.1s;margin:18px 0 44px">Real comments from viewers on YouTube.</p>
+    <div class="wall-grid" id="wallg"></div>
+    <div class="wall-btns rv"><a class="btn y" href="https://www.youtube.com/watch?v=yy5_ZK1OROk" target="_blank" rel="noopener">Leave yours on YouTube <span class="ar">→</span></a><a class="btn" href="#guest">Share your story</a></div>
+  </div>
+</section>
+
+<!-- 09 GUEST -->
+<section class="sec bt" id="guest">
+  <div class="wrap guest">
+    <div>
+      <p class="sec-l m rv"><span class="n">09</span>Be my guest</p>
+      <h2 class="big rv" style="--d:.05s">Have a story worth a <em>coffee?</em></h2>
+      <p class="lede rv" style="--d:.1s;margin-top:22px">A journey, an expertise or a message that can inspire others? Tell me why you'd love to feature on Coffee with Shivani and my team will reach out to you.</p>
+      <div class="steps">
+        <div class="step rv"><span class="m">01</span><div><b>Share your story.</b><span>Who you are and what you'd love to talk about.</span></div></div>
+        <div class="step rv" style="--d:.06s"><span class="m">02</span><div><b>We plan the conversation.</b><span>Topic, date and format: in person or online.</span></div></div>
+        <div class="step rv" style="--d:.12s"><span class="m">03</span><div><b>Grab a coffee and record.</b><span>We handle the edit, the clips and publishing.</span></div></div>
+      </div>
+    </div>
+    <form class="gf rv" id="gf" novalidate style="--d:.1s">
+      <div class="flds">
+        <div class="two">
+          <div class="fld"><label class="m" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="fld"><label class="m" for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="two">
+          <div class="fld"><label class="m" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="fld"><label class="m" for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2"></div>
+        </div>
+        <div class="fld"><label class="m" for="f-type">I am</label>
+          <select id="f-type" name="type"><option>I'd like to be a podcast guest</option><option>A brand that wants to collaborate</option><option>Inviting Shivani to an event</option></select></div>
+        <div class="fld"><label class="m" for="f-msg">Your story</label><textarea id="f-msg" name="message" required placeholder="Who you are and what you'd love to talk about"></textarea></div>
+        <button class="btn y" type="submit">Send my request <span class="ar">→</span></button>
+        <p class="fine">This opens your email app with everything filled in. Just press send.</p>
+      </div>
+      <div class="ok"><b>Thank you!</b><p class="mute">Your email app should now be open with your request. Press send and we'll be in touch soon.</p></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <h2 class="rv">Don't just watch.<br><em>Pull up a chair.</em></h2>
+      <div class="foot-sup rv" style="--d:.08s"><b>Get in touch</b><p>Questions, collaborations, or a story you'd like to share? Write to me and I'll get back to you.</p><a class="btn y" id="mailbtn" href="#">Email Shivani <span class="ar">→</span></a></div>
+    </div>
+    <div class="cols">
+      <div><h4 class="m">Explore</h4><a href="#top">Home</a><a href="#why">About</a><a href="#new">Episodes</a><a href="#search">Search</a><a href="#map">Journeys</a><a href="#studio">Wallpapers</a><a href="#guest">Be a guest</a></div>
+      <div><h4 class="m">Watch</h4><a href="https://www.youtube.com/@coffeewithshivani/videos" target="_blank" rel="noopener">Episodes</a><a href="https://www.youtube.com/@coffeewithshivani/shorts" target="_blank" rel="noopener">Shorts</a><a href="https://www.youtube.com/@coffeewithshivani/playlists" target="_blank" rel="noopener">Playlists</a></div>
+      <div><h4 class="m">Follow</h4><a href="https://www.youtube.com/@coffeewithshivani" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/shivani_vithlani/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><h4 class="m">New episodes</h4><p class="nx">Fresh journeys and conversations on YouTube</p><a href="https://www.youtube.com/@coffeewithshivani?sub_confirmation=1" target="_blank" rel="noopener">Turn on notifications ↗</a></div>
+    </div>
+    <div class="foot-bot m"><span>© <span id="yr">2026</span> Coffee with Shivani</span><span>Where sacred journeys meet extraordinary minds</span><span>Website by <a href="https://marcasmedia.in" target="_blank" rel="noopener">Marcas Media</a></span></div>
+  </div>
+</footer>
+<button class="top-btn" id="topb" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/land.js"></script>
+<script>
+const BOOKING_EMAIL='shivani@coffeewithshivani.com.au';
+const YT='https://www.youtube.com/';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+document.getElementById('yr').textContent=new Date().getFullYear();
+$('#mailbtn').href='mailto:'+BOOKING_EMAIL+'?subject='+encodeURIComponent('Hello from coffeewithshivani.com.au');
+
+/* ---------- data ---------- */
+// long episodes, newest first: [code,id,tag,guest,title,duration]
+const EPS=[
+ ['CWS07','yy5_ZK1OROk','Money','Ankit Karwar','From Struggle to Success in Australian Real Estate','31:28'],
+ ['CWS06','W21fka_xABM','Wisdom','Ami Ji','What Can Mahabharata Teach Us About Life? 10 Timeless Lessons','48:52'],
+ ['CWS05','jjVaCqR3xY4','Health','Stress &amp; burnout','Is Your Busy Life Destroying Your Health? The Hidden Cost of Stress','17:21'],
+ ['CWS04','agikYIis_6M','Faith','Deva Ramadas','Andrew to Ayodhya: How Krishna Consciousness Changed His Life','24:49'],
+ ['CWS03','BHTwUmGd2qk','Shiv','Acharya Prakash Panday Ji','Mahadev Ko "Mahadev" Kyun Kaha Jaata Hai?','20:06'],
+ ['CWS02','aHaS7OPzgeM','Journey','Pashupatinath, Nepal','Pashupatinath Travel Vlog: darshan, food and culture on the way to Kailash','8:25'],
+ ['CWS01','3nwuk2wYA7g','Journey','Kailash Mansarovar','Sapna Hua Sach! Mansarovar Lake Ke Divya Darshan','6:01']];
+// shorts: [id,group,tag,title,views]
+const SHORTS=[
+ ['5riOqllodjQ','faith','Faith','At 15,000 feet, even the wind chants Om Namah Shivaya','1.2K'],
+ ['1rzqEWe3R5M','culture','Garba','POV: You and me, Garba night','1.4K'],
+ ['mt7svFu8xYc','culture','Gujarati','The secret behind Gujarati success?','1.3K'],
+ ['Q17wQ6pem4Q','faith','Journey','You found peace in Kathmandu','352'],
+ ['kapB_M26rcs','culture','Gujarati','Who knew saying "No" could sound this sweet?','1.2K'],
+ ['9HMbXchGC94','podcast','Podcast clip','Did Draupadi really cause the Mahabharata war?','322'],
+ ['juXBvb6UPVM','faith','Faith','The secret to a peaceful life: trust God, let go, move forward','782'],
+ ['DSo29OfEuIQ','wisdom','Wisdom','Log kya kahenge? Let them. Zindagi aapki hai.','419'],
+ ['i9JR3c_qidg','podcast','Podcast clip','From Andrew to Ayodhya: a journey of faith and devotion','61'],
+ ['tHqlmmoBut4','culture','Gujarati','How do Gujjus call someone?','893'],
+ ['9zKfmuBXDfg','faith','Faith','Unka lena bhi kripa hai, aur unka dena bhi kripa hai','263'],
+ ['WFt4hHZZXik','wisdom','Manifestation','Lions Gate Portal: 5 powerful 8:8 manifestation rituals','138'],
+ ['hETX_FDhsHQ','podcast','Podcast clip','What happens when "being busy" becomes a lifestyle?','41'],
+ ['S6yy5QVtKng','podcast','Podcast clip','Mahabharata: a story that goes beyond good vs evil','29']];
+// search index: [id,kind(v/s),label,title,sub,keywords]
+const IDX=[
+ ...EPS.map(e=>[e[1],'v',e[5],e[4],e[3]+' · '+e[0],e[2]]),
+ ['5riOqllodjQ','s','','At 15,000 Feet, Even the Wind Chants "Om Namah Shivaya"','Short · Kailash Mansarovar','kailash mahadev shiv faith journey'],
+ ['Q17wQ6pem4Q','s','','POV: You Found Peace in Kathmandu','Short · Nepal','nepal kathmandu journey peace pashupatinath'],
+ ['DfaGn0-LJe4','s','','Some Places Don\'t Need Words... Only Devotion','Short · Journey','journey devotion travel mahadev'],
+ ['on2j2NjdPpw','s','','Pray for Nepal','Short · Nepal','nepal'],
+ ['i9JR3c_qidg','s','','From Andrew to Ayodhya: A Journey of Faith, Krishna & Devotion','Short · Podcast clip','krishna ayodhya iskcon faith'],
+ ['9HMbXchGC94','s','','Did Draupadi Really Cause the Mahabharata War?','Short · Podcast clip','mahabharata draupadi'],
+ ['S6yy5QVtKng','s','','Mahabharata: A Story That Goes Beyond Good vs Evil','Short · Podcast clip','mahabharata'],
+ ['a2UhZc99rII','s','','Was Shri Krishna Really Cheating?','Short · Mahabharata','krishna mahabharata'],
+ ['hETX_FDhsHQ','s','','What Happens When "Being Busy" Becomes a Lifestyle?','Short · Podcast clip','health stress busy doctor'],
+ ['c3A99Mj0w2I','s','','Weight Loss Sirf Scale Par Numbers Kam Karna Nahi Hai','Short · Health','health weight fitness'],
+ ['zAFp8MzmLPs','s','','From Indian Immigrant to Australian Real Estate: Challenges & Lessons','Short · Podcast clip','real estate property australia money migrant'],
+ ['V5D2vXFInz0','s','','Don\'t Buy Your Dream Home First... Buy It Smart','Short · Money','real estate property home money'],
+ ['5pedoVpCBWI','s','','Har Har Mahadev Ka Matlab Kya Hai?','Short · Shiv','mahadev shiv faith'],
+ ['_ZpYhC56ITY','s','','Hum Shiv Ko Nahi Chunte, Shiv Humein Chunte Hain','Short · Shiv','mahadev shiv faith'],
+ ['9zKfmuBXDfg','s','','Unka Lena Bhi Kripa Hai, Aur Unka Dena Bhi Kripa Hai','Short · Faith','mahadev shiv faith trust'],
+ ['LbVwb5bc4mY','s','','Shiv Bhakti or Krishna Bhakti: The Difference','Short · Faith','shiv krishna mahadev faith'],
+ ['CzvB9kSL2Sg','s','','Why Are Shravan Dates Different Across India?','Short · Shiv','shravan sawan shiv mahadev'],
+ ['KllqGeauHCM','s','','Why Green Bangles Matter So Much in Sawan','Short · Tradition','sawan shravan tradition'],
+ ['knq5sf3mL6c','s','','Mandir Ki Ghanti Sirf Ek Parampara Nahi','Short · Tradition','temple mandir tradition faith'],
+ ['juXBvb6UPVM','s','','The Secret to a Peaceful Life: Trust God, Let Go & Move Forward','Short · Faith','faith peace trust'],
+ ['WFt4hHZZXik','s','','Lions Gate Portal: 5 Powerful 8:8 Manifestation Rituals','Short · Manifestation','manifestation lions gate ritual'],
+ ['F9a1Arto170','s','','Power of Gratitude','Short · Manifestation','gratitude manifestation wisdom'],
+ ['mHziCIAxIr4','s','','6 Simple Thoughts to Become the Best Version of Yourself','Short · Wisdom','wisdom mindset growth'],
+ ['wX3v_xEvN9E','s','','What Separates a Successful Person From an Average Person?','Short · Wisdom','success mindset wisdom'],
+ ['DSo29OfEuIQ','s','','Log Kya Kahenge? Let Them. Zindagi Aapki Hai','Short · Wisdom','wisdom self love mindset'],
+ ['iL9zBgLAoDo','s','','The Magic of a Smile','Short · Wisdom','smile wisdom'],
+ ['1rzqEWe3R5M','s','','POV: You and Me, Garba Night','Short · Garba','garba navratri gujarati dance'],
+ ['Yehot7oHmtE','s','','Garba With My Sakhi','Short · Garba','garba navratri gujarati dance'],
+ ['HdUPRYZKf3E','s','','Navratri Outfits: 10 Days, 10 Colours','Short · Garba','navratri garba outfits'],
+ ['-hzKsCmuZu4','s','','I Don\'t Believe in a Soulmate, But...','Short · Garba','garba couple navratri'],
+ ['mt7svFu8xYc','s','','The Secret Behind Gujarati Success?','Short · Gujarati','gujarati gujju culture success'],
+ ['kapB_M26rcs','s','','Who Knew Saying "No" Could Sound This Sweet?','Short · Gujarati','gujarati gujju culture'],
+ ['tHqlmmoBut4','s','','How Do Gujjus Call Someone?','Short · Gujarati','gujarati gujju culture comedy'],
+ ['44pwCxWm1Vg','s','','The Meaning of "Haaann" in Gujarati','Short · Gujarati','gujarati gujju culture comedy'],
+ ['staldZG4gQw','s','','Gujjus Don\'t Say Sorry','Short · Gujarati','gujarati gujju culture comedy'],
+ ['CLyAQy7Y8_U','s','','Gujarati Advice Hits Different When It Comes to Rupiya','Short · Gujarati','gujarati money culture comedy'],
+ ['Gw6-GrOU8Vs','s','','Gujarati Ho Toh 3 Cheezein Fix?','Short · Gujarati','gujarati gujju culture'],
+ ['2bod49ineds','s','','Tag Your Mithudi','Short · Gujarati','gujarati culture'],
+ ['OJq067LqKxw','s','','Happy Dhanteras','Short · Festival','diwali dhanteras festival vastu'],
+ ['_DA-sYH_pLg','s','','Happy Diwali vs Happy Halloween','Short · Festival','diwali halloween festival'],
+ ['vx9_wWPrntI','s','','Happy Bhai Dooj','Short · Festival','bhai dooj festival siblings']];
+const PICKS=['yy5_ZK1OROk','W21fka_xABM','5riOqllodjQ','jjVaCqR3xY4','agikYIis_6M'];
+const TOPICS=['Mahadev','Kailash','Mahabharata','Real estate','Health','Garba','Manifestation','Gujarati'];
+
+/* ---------- header / nav ---------- */
+const hdr=$('#hdr'), topb=$('#topb'), nav=$('#nav'), burger=$('#burger');
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);topb.classList.toggle('show',y>900)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+topb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='hero'?'top':e.target.id;nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['hero','why','new','search','moments','map','wall','guest'].forEach(i=>spy.observe(document.getElementById(i)));
+
+/* ---------- hero ---------- */
+requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('go'),80));
+(()=>{const words=['founders.','seekers.','doctors.','storytellers.','devotees.','healers.'];let i=0;const box=$('#rot');
+ setInterval(()=>{const cur=box.querySelector('.w');cur.classList.add('out');i=(i+1)%words.length;
+  setTimeout(()=>{cur.textContent=words[i];cur.classList.remove('out');cur.classList.add('pre');void cur.offsetWidth;cur.classList.remove('pre')},450)},2300)})();
+$('#ticker').innerHTML=(()=>{const t=[...EPS.map(e=>[e[1],e[4]]),['5riOqllodjQ','At 15,000 feet, even the wind chants Om Namah Shivaya'],['mt7svFu8xYc','The secret behind Gujarati success?']];const h=t.map(([id,x])=>`<a href="${YT}watch?v=${id}" target="_blank" rel="noopener" tabindex="-1">${x}</a>`).join('');return h+h})();
+
+/* ---------- count up ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now(),D=1600;
+ const step=t=>{const p=Math.min(1,(t-t0)/D),v=to*(1-Math.pow(1-p,3));el.textContent=(p<1?Math.floor(v):to)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
+$$('[data-to]').forEach(el=>cio.observe(el));
+
+/* ---------- episodes ---------- */
+const PLAY='<span class="cv-play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>';
+$('#eps').innerHTML=EPS.slice(0,6).map((e,i)=>`<a class="ep rv" style="--d:${(i%3)*.07}s" href="${YT}watch?v=${e[1]}" target="_blank" rel="noopener">
+ <div class="cover"><img src="assets/thumbs/${e[1]}.webp" alt="" loading="lazy"><span class="cv-tag m">${e[2]}</span><span class="cv-dur m">${e[5]}</span>${PLAY}</div>
+ <p class="ep-meta m">${e[0]} · ${e[2]} · ${e[5].split(':').length>2?e[5]:Math.round(+e[5].split(':')[0])+' min'}</p>
+ <h3 class="ep-guest">${e[3]}</h3><p class="ep-title">${e[4]}</p><span class="ep-go m">Open episode <span class="ar">→</span></span></a>`).join('');
+
+/* ---------- search ---------- */
+const rowHTML=r=>`<a class="row" href="${YT}${r[1]==='v'?'watch?v=':'shorts/'}${r[0]}" target="_blank" rel="noopener"><span class="m t">${r[1]==='v'?r[2]:'Short'}</span><div><div class="row-t">${r[3]}</div><div class="row-s">${r[4]}</div></div><span class="m go">Watch ↗</span></a>`;
+const rows=$('#rows'),q=$('#q'),resh=$('#resh');
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[^\w\s]/g,' ');
+function runSearch(term){
+ term=norm(term).trim();
+ if(!term){resh.textContent='Start anywhere';rows.innerHTML=PICKS.map(id=>rowHTML(IDX.find(r=>r[0]===id))).join('');return}
+ const words=term.split(/\s+/);
+ const hits=IDX.map(r=>{const hay=norm(r[3]+' '+r[4]+' '+r[5]);let sc=0;for(const w of words){if(!hay.includes(w))return null;sc+=(norm(r[3]).includes(w)?2:1)}return [sc+(r[1]==='v'?1:0),r]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ resh.textContent=hits.length?`${hits.length} result${hits.length>1?'s':''}`:'No match yet';
+ rows.innerHTML=hits.length?hits.slice(0,8).map(rowHTML).join(''):'<p class="empty">Nothing on that yet. Try Mahadev, Kailash, Garba or real estate.</p>';
+}
+$('#qchips').innerHTML=TOPICS.map(t=>`<button class="chip" type="button">${t}</button>`).join('');
+$('#qchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const on=!b.classList.contains('on');$$('#qchips .chip').forEach(c=>c.classList.remove('on'));if(on){b.classList.add('on');q.value=b.textContent}else q.value='';runSearch(q.value)});
+q.addEventListener('input',()=>{$$('#qchips .chip').forEach(c=>c.classList.toggle('on',norm(c.textContent)===norm(q.value).trim()));runSearch(q.value)});
+$('#qcount').innerHTML=`${IDX.length} videos<br>indexed`;
+if(innerWidth<640)q.placeholder='Try: Mahadev, Garba';
+runSearch('');
+
+/* ---------- lines light up on scroll ---------- */
+const lns=$$('#lines .l');
+const lightLines=()=>{const mid=innerHeight*.62;lns.forEach(l=>{const r=l.getBoundingClientRect();l.classList.toggle('on',r.top+r.height/2<mid)})};
+addEventListener('scroll',lightLines,{passive:true});lightLines();
+
+/* ---------- shorts carousel ---------- */
+const car=$('#car'),prog=$('#prog'),carn=$('#carn');
+car.innerHTML=SHORTS.map(s=>`<a class="fc" data-g="${s[1]}" href="${YT}shorts/${s[0]}" target="_blank" rel="noopener" draggable="false">
+ <div class="fc-img"><img src="assets/thumbs/s_${s[0]}.webp" alt="" loading="lazy" draggable="false"></div>
+ <div class="fc-body"><div class="fc-top"><span>Shivani Vithlani</span><span class="m">${s[2]}</span></div><p class="fc-h">${s[3]}</p></div>
+ <div class="fc-foot m"><span>${s[4]} views</span><span class="y">Watch short ↗</span></div></a>`).join('');
+const vis=()=>[...car.children].filter(c=>!c.classList.contains('hide'));
+function carUpdate(){const max=car.scrollWidth-car.clientWidth,p=max>0?car.scrollLeft/max:1,v=vis(),w=v[0]?v[0].offsetWidth+18:1,per=Math.max(1,Math.round(car.clientWidth/w));
+ const bw=Math.max(8,Math.min(100,per/v.length*100));prog.style.width=bw+'%';prog.style.left=(p*(100-bw))+'%';
+ const idx=Math.min(v.length,Math.round(car.scrollLeft/w)+1);carn.textContent=`${idx} / ${v.length}`;
+ $('#prev').disabled=car.scrollLeft<4;$('#next').disabled=car.scrollLeft>max-4}
+car.addEventListener('scroll',carUpdate,{passive:true});addEventListener('resize',carUpdate);
+const stepW=()=>(vis()[0]?.offsetWidth||300)+18;
+$('#prev').onclick=()=>car.scrollBy({left:-stepW(),behavior:'smooth'});
+$('#next').onclick=()=>car.scrollBy({left:stepW(),behavior:'smooth'});
+(()=>{let down=false,sx=0,sl=0,moved=false;
+ car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=car.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;car.classList.add('drag')}car.scrollLeft=sl-dx});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;setTimeout(()=>car.classList.remove('drag'),0)});
+ car.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true)})();
+const TABS=[['all','All'],['faith','Faith'],['culture','Culture'],['wisdom','Wisdom'],['podcast','Podcast clips']];
+$('#ftabs').innerHTML=TABS.map(([k,l],i)=>`<button class="chip${i?'':' on'}" data-k="${k}">${l}</button>`).join('');
+$('#ftabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#ftabs .chip').forEach(c=>c.classList.toggle('on',c===b));
+ [...car.children].forEach(c=>c.classList.toggle('hide',b.dataset.k!=='all'&&c.dataset.g!==b.dataset.k));car.scrollLeft=0;carUpdate()});
+carUpdate();
+
+/* ---------- globe ---------- */
+const PLACES=[
+ {k:'kailash',L:[-10,-13,'right'],n:'Kailash Mansarovar',c:'Tibet · 15,000 ft',lat:30.67,lon:81.47,items:[['CWS01','3nwuk2wYA7g','v','Mansarovar Lake','Sapna Hua Sach! The first darshan of the sacred lake'],['SHORT','5riOqllodjQ','s','Om Namah Shivaya','At 15,000 feet, even the wind chants'],['SHORT','DfaGn0-LJe4','s','Only devotion','Some places don\'t need words']]},
+ {k:'kathmandu',L:[10,-6,'left'],n:'Kathmandu',c:'Nepal',lat:27.71,lon:85.32,items:[['CWS02','aHaS7OPzgeM','v','Pashupatinath','Travel vlog: darshan, food and culture'],['SHORT','Q17wQ6pem4Q','s','Peace in Kathmandu','A quiet morning in the city'],['SHORT','on2j2NjdPpw','s','Pray for Nepal','A tribute']]},
+ {k:'ayodhya',L:[10,12,'left'],n:'Ayodhya',c:'India',lat:26.8,lon:82.2,items:[['CWS04','agikYIis_6M','v','Deva Ramadas','Andrew to Ayodhya: how Krishna consciousness changed his life'],['SHORT','i9JR3c_qidg','s','From Andrew to Ayodhya','A journey of faith, Krishna and devotion']]},
+ {k:'gujarat',L:[-10,4,'right'],n:'Gujarat',c:'India · roots',lat:23.02,lon:72.57,items:[['SHORT','mt7svFu8xYc','s','Gujarati success','The secret behind it?'],['SHORT','kapB_M26rcs','s','The Gujarati way','Who knew saying "No" could sound this sweet?'],['SHORT','1rzqEWe3R5M','s','Garba night','POV: you and me'],['SHORT','tHqlmmoBut4','s','Gujju calling','How do Gujjus call someone?']]},
+ {k:'australia',L:[10,0,'left'],n:'Australia',c:'Home base',lat:-33.87,lon:151.21,items:[['CWS07','yy5_ZK1OROk','v','Ankit Karwar','From struggle to success in Australian real estate'],['SHORT','V5D2vXFInz0','s','Buy it smart','Don\'t buy your dream home first'],['SHORT','zAFp8MzmLPs','s','Migrant to property','Biggest challenges and lessons']]}];
+const cv=$('#gcv'),gx=cv.getContext('2d'),gbox=$('#globe');
+let rot=[-81.47,-26],tgt=null,zoom=1,auto=true,act=0,dragging=false,lastInteract=0;
+const LAND=[];for(let i=0;i<window.LAND.length;i+=2)LAND.push([window.LAND[i]/10,window.LAND[i+1]/10]);
+const R2D=Math.PI/180;
+function proj(lon,lat,lam,phi){const l=(lon+lam)*R2D,p=lat*R2D,p0=-phi*R2D;const cl=Math.cos(p);
+ const x=cl*Math.sin(l),y=Math.cos(p0)*Math.sin(p)-Math.sin(p0)*cl*Math.cos(l),z=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*cl*Math.cos(l);return [x,y,z]}
+function vec(lon,lat){const l=lon*R2D,p=lat*R2D;return [Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]}
+function unvec(v){return [Math.atan2(v[1],v[0])/R2D,Math.asin(Math.max(-1,Math.min(1,v[2])))/R2D]}
+function slerp(a,b,t){const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));if(d<1e-6)return a;const s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s;return [a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2]}
+let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(2,devicePixelRatio||1);const r=gbox.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR}
+size();addEventListener('resize',size);
+let dash=0;
+function draw(){
+ gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);
+ const R=W*.43*zoom,cx=W/2,cy=H/2,[lam,phi]=rot;
+ gx.save();gx.beginPath();gx.arc(cx,cy,R,0,7);gx.fillStyle='#0d0d0c';gx.fill();gx.strokeStyle='rgba(255,255,255,.16)';gx.lineWidth=1;gx.stroke();
+ const glow=gx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);glow.addColorStop(0,'rgba(255,255,255,.05)');glow.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=glow;gx.fill();
+ gx.clip();
+ // graticule
+ gx.strokeStyle='rgba(255,255,255,.07)';gx.lineWidth=1;
+ for(let lo=-180;lo<180;lo+=30){gx.beginPath();let pen=false;for(let la=-90;la<=90;la+=3){const [x,y,z]=proj(lo,la,lam,phi);if(z>0){const X=cx+x*R,Y=cy-y*R;pen?gx.lineTo(X,Y):gx.moveTo(X,Y);pen=true}else pen=false}gx.stroke()}
+ for(let la=-60;la<=60;la+=30){gx.beginPath();let pen=false;for(let lo=-180;lo<=180;lo+=3){const [x,y,z]=proj(lo,la,lam,phi);if(z>0){const X=cx+x*R,Y=cy-y*R;pen?gx.lineTo(X,Y):gx.moveTo(X,Y);pen=true}else pen=false}gx.stroke()}
+ // land dots
+ const ds=Math.max(1,R/230);
+ for(const [lo,la] of LAND){const [x,y,z]=proj(lo,la,lam,phi);if(z<=0.02)continue;gx.fillStyle=`rgba(241,237,230,${.18+.55*z})`;gx.fillRect(cx+x*R-ds/2,cy-y*R-ds/2,ds,ds)}
+ gx.restore();
+ // arcs from home base
+ const home=PLACES[4];dash=(dash+.35)%24;
+ gx.setLineDash([5,5]);gx.lineDashOffset=-dash;gx.lineWidth=1.4;
+ for(const p of PLACES){if(p===home)continue;const a=vec(home.lon,home.lat),b=vec(p.lon,p.lat);gx.beginPath();let pen=false;
+  for(let t=0;t<=1.0001;t+=.025){const v=slerp(a,b,t),[lo,la]=unvec(v),h=1+.22*Math.sin(Math.PI*t),[x,y,z]=proj(lo,la,lam,phi);
+   const vis=z>-.3*Math.sin(Math.PI*t);const X=cx+x*R*h,Y=cy-y*R*h;if(vis){pen?gx.lineTo(X,Y):gx.moveTo(X,Y);pen=true}else pen=false}
+  gx.strokeStyle=p===PLACES[act]?'rgba(255,140,26,.95)':'rgba(255,140,26,.45)';gx.stroke()}
+ gx.setLineDash([]);
+ // pins
+ gx.font=`600 ${Math.max(10,W/52)}px "JetBrains Mono",monospace`;gx.textBaseline='middle';
+ PLACES.forEach((p,i)=>{const [x,y,z]=proj(p.lon,p.lat,lam,phi);if(z<=0)return;const X=cx+x*R,Y=cy-y*R,on=i===act;
+  if(on){gx.beginPath();gx.arc(X,Y,9+3*Math.sin(performance.now()/300),0,7);gx.fillStyle='rgba(255,140,26,.18)';gx.fill()}
+  gx.beginPath();gx.arc(X,Y,on?5.5:4.2,0,7);gx.fillStyle=on?'#ff8c1a':'#f1ede6';gx.fill();gx.lineWidth=2;gx.strokeStyle='#0a0a0a';gx.stroke();
+  gx.fillStyle=on?'#ff8c1a':'rgba(241,237,230,.85)';gx.textAlign=p.L[2];gx.fillText(p.n.toUpperCase(),X+p.L[0],Y+p.L[1]);gx.textAlign='left'});
+}
+function shortest(d){return ((d+540)%360)-180}
+function loop(t){
+ if(tgt){rot[0]+=shortest(tgt[0]-rot[0])*.08;rot[1]+=(tgt[1]-rot[1])*.08;if(Math.abs(shortest(tgt[0]-rot[0]))<.05&&Math.abs(tgt[1]-rot[1])<.05)tgt=null}
+ else if(auto&&!dragging&&performance.now()-lastInteract>4000)rot[0]+=.06;
+ if(gvis)draw();requestAnimationFrame(loop)}
+let gvis=false;new IntersectionObserver(es=>{gvis=es[0].isIntersecting},{}).observe(gbox);
+requestAnimationFrame(loop);
+(()=>{let sx,sy,r0;gbox.addEventListener('pointerdown',e=>{dragging=true;tgt=null;sx=e.clientX;sy=e.clientY;r0=[...rot];gbox.setPointerCapture(e.pointerId)});
+ gbox.addEventListener('pointermove',e=>{if(!dragging)return;const k=.35/zoom;rot[0]=r0[0]+(e.clientX-sx)*k;rot[1]=Math.max(-80,Math.min(80,r0[1]-(e.clientY-sy)*k))});
+ const up=()=>{dragging=false;lastInteract=performance.now()};gbox.addEventListener('pointerup',up);gbox.addEventListener('pointercancel',up)})();
+$('#gzi').onclick=()=>{zoom=Math.min(1.8,zoom+.2)};$('#gzo').onclick=()=>{zoom=Math.max(.7,zoom-.2)};
+$('#ghome').onclick=()=>pick(0);
+$('#cities').innerHTML=PLACES.map((p,i)=>`<button class="chip" data-i="${i}">${p.n}</button>`).join('');
+$('#cities').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
+function pick(i){act=i;const p=PLACES[i];tgt=[-p.lon,-p.lat*.85];lastInteract=performance.now();
+ $$('#cities .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+ $('#pk').textContent=p.c;$('#pn').textContent=p.n;
+ $('#pe').textContent=p.items.filter(x=>x[2]==='v').length;$('#ps').textContent=p.items.filter(x=>x[2]==='s').length;
+ $('#pl').innerHTML=p.items.map(x=>`<a href="${YT}${x[2]==='v'?'watch?v=':'shorts/'}${x[1]}" target="_blank" rel="noopener"><span class="m">${x[0]}</span><div><b>${x[3]}</b><span>${x[4]}</span></div><i>→</i></a>`).join('');
+ $('#ghome').textContent='Back to Kailash'}
+pick(0);rot=[-PLACES[0].lon,-PLACES[0].lat*.85];tgt=null;
+
+/* ---------- wallpapers ---------- */
+const QUOTES=['Hum Shiv ko nahi chunte, Shiv humein chunte hain.','Log kya kahenge? Let them. Zindagi aapki hai.','At 15,000 feet, even the wind chants Om Namah Shivaya.','Unka lena bhi kripa hai, aur unka dena bhi kripa hai.','Trust God. Let go. Move forward.'];
+let qi=0;
+$('#qcs').innerHTML=QUOTES.map((t,i)=>`<button class="qchip${i?'':' on'}" data-i="${i}">${t}</button>`).join('');
+function setQ(i){qi=i;$$('#qcs .qchip').forEach((c,j)=>c.classList.toggle('on',j===i));const ql=$('#ql'),qp=$('#qp');[ql,qp].forEach(q=>q.classList.add('fade'));setTimeout(()=>{ql.textContent=qp.textContent=QUOTES[i];[ql,qp].forEach(q=>q.classList.remove('fade'))},300)}
+$('#qcs').addEventListener('click',e=>{const b=e.target.closest('.qchip');if(b)setQ(+b.dataset.i)});
+$('#ql').textContent=$('#qp').textContent=QUOTES[0];
+function wrapLines(ctx,text,maxW){const words=text.split(' '),out=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line);return out}
+async function wallpaper(w,h,fname){
+ try{await document.fonts.load('600 80px "Inter Tight"');await document.fonts.load('500 30px "JetBrains Mono"')}catch(e){}
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ x.fillStyle='#0a0a0a';x.fillRect(0,0,w,h);
+ const g=x.createRadialGradient(w*.5,h*.55,0,w*.5,h*.55,Math.max(w,h)*.6);g.addColorStop(0,'rgba(255,140,26,.14)');g.addColorStop(1,'rgba(255,140,26,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+ const portrait=h>w,u=Math.min(w,h);
+ // logo
+ const lr=u*.035,lx=portrait?w/2:u*.09,ly=portrait?h*.14:u*.1;
+ x.lineWidth=lr*.12;x.strokeStyle='#f1ede6';x.beginPath();x.arc(lx,ly,lr,0,7);x.stroke();
+ x.lineWidth=lr*.24;x.lineCap='round';x.strokeStyle='#ff8c1a';x.beginPath();x.arc(lx,ly,lr*.46,Math.PI*.27,Math.PI*1.73);x.stroke();
+ x.fillStyle='#ff8c1a';x.font=`500 ${u*.018}px "JetBrains Mono",monospace`;x.textBaseline='middle';
+ if(!portrait){x.textAlign='right';x.fillText('COFFEE WITH SHIVANI',w-u*.09,ly)}
+ // quote
+ const fs=portrait?w*.085:h*.085;x.font=`600 ${fs}px "Inter Tight",sans-serif`;x.fillStyle='#f1ede6';
+ const maxW=portrait?w*.78:w*.62,lines=wrapLines(x,QUOTES[qi],maxW),lh=fs*1.12,th=lines.length*lh;
+ x.textAlign=portrait?'center':'left';x.textBaseline='alphabetic';
+ const qx=portrait?w/2:u*.09,qy=portrait?h*.5-th/2+fs*.85:h*.52-th/2+fs*.85;
+ if(portrait){x.fillStyle='#ff8c1a';x.fillRect(w/2-w*.03,qy-fs*1.6,w*.06,w*.005);x.fillStyle='#f1ede6'}
+ lines.forEach((l,i)=>x.fillText(l,qx,qy+i*lh));
+ x.fillStyle='#8b857c';x.font=`500 ${u*.02}px "JetBrains Mono",monospace`;
+ x.fillText('SHIVANI VITHLANI',portrait?w/2:u*.09,portrait?h*.88:h-u*.09);
+ if(portrait){x.fillStyle='#ff8c1a';x.font=`500 ${u*.022}px "JetBrains Mono",monospace`;x.fillText('COFFEEWITHSHIVANI.COM.AU',w/2,h*.91)}
+ c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png');
+}
+$('#dlp').onclick=()=>wallpaper(1170,2532,'coffee-with-shivani-phone.png');
+$('#dll').onclick=()=>wallpaper(2560,1600,'coffee-with-shivani-laptop.png');
+
+/* ---------- wall ---------- */
+const NOTES=[
+ ['Shivani, very well done! The questions you prepared were spot on and well articulated. Thanks for having Ankit on your show.','@manyakarwar3642','Australian real estate episode'],
+ ['Amiji is legend. Listening to her is really an remarkable experience and informative for everyone. She describes the Mahabharat with today\'s reference and application. Regards from Melbourne','@sugandhashori108','Mahabharata episode'],
+ ['Very nice interview by Ms Shivani with Mr Ankit Karwar. Very knowledgeable and motivational explanations by Ankit Karwar.','@narinderkumarkarwar6092','Australian real estate episode'],
+ ['Har Har Mahdev Jai Shree ram','@143mishi','Kailash Mansarovar vlog'],
+ ['Thanks for sharing your journey and your experiences Ankit. You have come long way with consistency, hardwork and care for your clients.','@rohitarora2408','Australian real estate episode'],
+ ['Very helpful, thank you Ankit ji.','@rickyankhila','Australian real estate episode']];
+$('#wallg').innerHTML=NOTES.map((n,i)=>`<div class="note rv" style="--d:${(i%3)*.07}s"><div class="note-top m">From YouTube</div><p>${n[0]}</p><div class="who m">${n[1]}</div><div class="on-ep">on the ${n[2]}</div></div>`).join('');
+
+/* ---------- reveal ---------- */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+$$('.rv').forEach(el=>rio.observe(el));
+
+/* ---------- guest form ---------- */
+$('#gf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let firstBad=null;
+ f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));i.closest('.fld').classList.toggle('bad',bad);if(bad&&!firstBad)firstBad=i});
+ if(firstBad){firstBad.focus();return}
+ const v=n=>f.elements[n].value.trim();
+ const body=`Name: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nCity: ${v('city')}\nI am: ${v('type')}\n\n${v('message')}`;
+ location.href=`mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Podcast request: '+v('name'))}&body=${encodeURIComponent(body)}`;
+ f.classList.add('sent')});
+$$('#gf [required]').forEach(i=>i.addEventListener('input',()=>i.closest('.fld').classList.remove('bad')));
+</script>
+</body>
+</html>
