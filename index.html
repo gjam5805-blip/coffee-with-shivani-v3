@@ -71,6 +71,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
+/* ---------- coffee switch intro ---------- */
+.switch{position:relative;height:260vh;height:260svh}
+.sw-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 16px 54px;--r:0%;--on:0}
+.sw-glow,.sw-light{position:absolute;inset:0;pointer-events:none}
+.sw-glow{background:radial-gradient(circle at 50% 50%,rgba(255,176,96,.17),rgba(255,176,96,0) 46%)}
+.sw-light{background:radial-gradient(ellipse at 42% 34%,#fbf7ef,#efe8da 55%,#e4dac8);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 22%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 22%));opacity:var(--on)}
+.sw-word{position:relative;z-index:2;display:block;height:auto;user-select:none;-webkit-user-drag:none}
+.sw-word.top{width:min(62vw,40vh,420px);opacity:calc(1 - var(--on)*.22);filter:brightness(calc(.86 + var(--on)*.14))}
+.sw-word.bot{width:min(84vw,54vh,570px);opacity:calc(.42 + var(--on)*.58);filter:brightness(calc(.70 + var(--on)*.30))}
+.sw-cup{position:relative;z-index:1;width:min(112vw,64vh);height:min(112vw,64vh);flex:none;margin:-7.5vh 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sw-cup canvas{display:block;width:100%;height:100%}
+.sw-hint{position:absolute;left:0;right:0;bottom:22px;z-index:2;text-align:center;color:var(--soft);transition:color .3s}
+.sw-hint i{display:inline-block;font-style:normal;margin-left:8px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.sw-skip{position:absolute;right:20px;bottom:16px;z-index:3;background:none;border:0;cursor:pointer;color:var(--mute);padding:8px}
+.sw-skip:hover{color:var(--acc)}
+.sw-stick.lit .sw-hint,.sw-stick.lit .sw-skip{color:#5a4a3a}
+.hdr.lit{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hdr.lit .logo,.hdr.lit .hdr-nav a{color:#24160c}
+.hdr.lit .logo circle{stroke:#24160c}
+.hdr.lit .burger{border-color:rgba(36,22,12,.3)}
+.hdr.lit .burger i{background:#24160c}
+@media (max-width:920px){.hdr.lit .hdr-nav a{color:var(--soft)}.sw-skip{right:8px}.sw-hint{text-align:left;padding-left:20px}}
+@media (max-width:640px){.sw-cup{margin:-11vw 0}.sw-word.top{margin-bottom:6px}}
+.no-cup .switch{display:none}
+@media (prefers-reduced-motion:reduce){.switch{height:100svh}.sw-hint{display:none}}
+
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;padding:150px 0 0;overflow:hidden}
 .hero-ring{position:absolute;right:-12vw;top:50%;width:min(78vw,980px);aspect-ratio:1;transform:translateY(-54%);opacity:.07;pointer-events:none}
@@ -430,6 +457,19 @@ form.sent .ok{display:block}
 
 <main id="top">
 
+<!-- COFFEE SWITCH -->
+<section class="switch" id="switch" aria-label="Pause, then connect">
+  <div class="sw-stick" id="swStick">
+    <div class="sw-glow"></div>
+    <div class="sw-light"></div>
+    <img class="sw-word top" src="assets/beans-pause.webp" alt="pause" draggable="false">
+    <div class="sw-cup" id="swCup" role="button" tabindex="0" aria-label="Switch on: fill the coffee cup"><canvas id="cupcv"></canvas></div>
+    <img class="sw-word bot" src="assets/beans-connect.webp" alt="connect" draggable="false">
+    <p class="sw-hint m" id="swHint">Scroll to switch on<i>↓</i></p>
+    <button class="sw-skip m" id="swSkip" type="button">Skip</button>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-ring" aria-hidden="true">
@@ -657,6 +697,7 @@ form.sent .ok{display:block}
 <button class="top-btn" id="topb" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script src="assets/land.js"></script>
+<script src="assets/coffee-switch.js"></script>
 <script>
 const BOOKING_EMAIL='shivani@coffeewithshivani.com.au';
 const YT='https://www.youtube.com/';
@@ -739,16 +780,50 @@ const TOPICS=['Mahadev','Kailash','Mahabharata','Real estate','Health','Garba','
 
 /* ---------- header / nav ---------- */
 const hdr=$('#hdr'), topb=$('#topb'), nav=$('#nav'), burger=$('#burger');
-const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);topb.classList.toggle('show',y>900)};
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);topb.classList.toggle('show',y>900+(document.getElementById('switch')?.offsetHeight||0))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 topb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='hero'?'top':e.target.id;nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['hero','why','new','search','moments','map','wall','guest'].forEach(i=>spy.observe(document.getElementById(i)));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='hero'||e.target.id==='switch'?'top':e.target.id;nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['switch','hero','why','new','search','moments','map','wall','guest'].forEach(i=>spy.observe(document.getElementById(i)));
+
+/* ---------- coffee switch ---------- */
+(()=>{
+ const sec=$('#switch'),stick=$('#swStick'),cupEl=$('#swCup'),hint=$('#swHint'),cvs=$('#cupcv');
+ const cup=window.coffeeCup&&window.coffeeCup(cvs);
+ if(!cup){document.documentElement.classList.add('no-cup');return}
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+ const span=()=>Math.max(1,sec.offsetHeight-stick.offsetHeight);
+ let cur=calm?1:clamp(scrollY/span()),visible=true,raf=0,t0=performance.now(),last=t0;
+ function frame(now){
+  const target=calm?1:clamp(scrollY/span());
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  cur+=(target-cur)*(1-Math.exp(-dt*9));
+  if(Math.abs(target-cur)<.0005)cur=target;
+  const turn=smooth(.05,.78,cur),fill=smooth(.07,.84,cur),lit=smooth(.08,.66,cur);
+  cup.draw(turn*Math.PI,fill,lit,calm?4:(now-t0)/1000);
+  stick.style.setProperty('--on',smooth(.04,.45,cur).toFixed(3));
+  stick.style.setProperty('--r',(lit*125).toFixed(1)+'%');
+  stick.classList.toggle('lit',lit>.3);
+  hdr.classList.toggle('lit',lit>.7&&sec.getBoundingClientRect().bottom>innerHeight-8);
+  hint.firstChild.textContent=cur>.86?'Keep scrolling':'Scroll to switch on';
+  raf=visible&&!calm?requestAnimationFrame(frame):0;
+ }
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake();else hdr.classList.remove('lit')}).observe(sec);
+ addEventListener('resize',wake);
+ wake();
+ const toggle=()=>{const end=span()*.92;scrollTo({top:scrollY<end*.6?end:0,behavior:'smooth'})};
+ cupEl.addEventListener('click',toggle);
+ cupEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+ $('#swSkip').onclick=()=>$('#hero').scrollIntoView({behavior:'smooth'});
+})();
 
 /* ---------- hero ---------- */
-requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('go'),80));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#hero').classList.add('go');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe($('#hero'));
 (()=>{const words=['founders.','seekers.','doctors.','storytellers.','devotees.','healers.'];let i=0;const box=$('#rot');
  setInterval(()=>{const cur=box.querySelector('.w');cur.classList.add('out');i=(i+1)%words.length;
   setTimeout(()=>{cur.textContent=words[i];cur.classList.remove('out');cur.classList.add('pre');void cur.offsetWidth;cur.classList.remove('pre')},450)},2300)})();
