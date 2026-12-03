@@ -1,7 +1,8 @@
 /* Top-view coffee cup drawn in a WebGL shader.
-   coffeeCup(canvas) -> { draw(angle, fill, lit, time) } or null when WebGL is unavailable.
-   angle: handle direction in radians, 0 = up, PI = down. fill, lit: 0..1. */
-window.coffeeCup = function (canvas) {
+   coffeeCup(canvas, faceUrl) -> { draw(angle, fill, lit, time) } or null when WebGL is unavailable.
+   angle: handle direction in radians, 0 = up, PI = down. fill, lit: 0..1.
+   faceUrl: grey image (white = coffee ink) that forms in the cream as the cup fills. */
+window.coffeeCup = function (canvas, faceUrl) {
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
 
@@ -9,7 +10,8 @@ window.coffeeCup = function (canvas) {
   const FRAG = `
   precision highp float;
   uniform vec2 res;
-  uniform float ang, fill, lit, time;
+  uniform float ang, fill, lit, time, hasFace;
+  uniform sampler2D face;
   const float S = 1.90;
   float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -76,15 +78,15 @@ window.coffeeCup = function (canvas) {
     if(cupA > 0.){
       vec3 c;
       vec3 porcelain = vec3(.955,.937,.900);
-      if(r > .885){                                   // rounded lip with navy band and gold edge
+      if(r > .885){                                   // rounded lip with magenta band and gold edge
         float t = clamp((r-.885)/.115,0.,1.);
         float nr = (t*2.-1.)*.93;
         vec3 n = normalize(vec3(e*nr, sqrt(1.-nr*nr)));
         vec3 base = porcelain;
-        float navy = smoothstep(.40,.47,t)*(1.-smoothstep(.83,.87,t));
+        float band = smoothstep(.22,.29,t)*(1.-smoothstep(.83,.87,t));
         float gold = smoothstep(.85,.89,t);
         float inner = 1.-smoothstep(.06,.11,t);
-        base = mix(base, vec3(.045,.070,.145), navy);
+        base = mix(base, vec3(.60,.045,.29), band);
         base = mix(base, vec3(.80,.60,.24), max(gold, inner*.85));
         c = glaze(base, n, 60., .55+.35*gold);
       } else {                                        // bowl
@@ -97,12 +99,12 @@ window.coffeeCup = function (canvas) {
         float shade = smoothstep(.80,1.02, length(p + normalize(L.xy)*.30*depth));
         c *= 1. - .27*shade;
         // logo printed inside the cup, turns with the handle
-        vec2 q = handleSpace(p) - vec2(0.,.36);
-        float ring = abs(length(q)-.125)-.008;
+        vec2 q = handleSpace(p);
+        float ring = abs(length(q)-.315)-.022;
         float ca = abs(atan(q.y,q.x));
-        float cee = max(abs(length(q)-.060)-.019, .80-ca);
-        c = mix(c, vec3(.10,.08,.07), 1.-smoothstep(-px,px,ring));
-        c = mix(c, vec3(.88,.45,.08), 1.-smoothstep(-px,px,cee));
+        float cee = max(abs(length(q)-.165)-.055, .78-ca);
+        c = mix(c, vec3(.60,.045,.29)*.95, 1.-smoothstep(-px,px,ring));
+        c = mix(c, vec3(.82,.56,.20), 1.-smoothstep(-px,px,cee));
       }
 
       // coffee
@@ -122,7 +124,7 @@ window.coffeeCup = function (canvas) {
           k = mix(k, vec3(.52,.27,.09), smoothstep(.50,.30,n2)*.55);
           // dark espresso pools that close up as the crema forms
           float pool = fbm(rot(twist*.8)*p*1.75 + vec2(n1*.9, 4.7));
-          float thr = mix(.44,.74,smoothstep(.15,1.,fill));
+          float thr = mix(.44,.84,smoothstep(.15,1.,fill));
           k = mix(k, vec3(.105,.045,.012), smoothstep(thr,thr+.06,pool));
           k = mix(k, vec3(.30,.14,.04), smoothstep(thr-.07,thr,pool)*(1.-smoothstep(thr,thr+.03,pool))*.6);
           // fine foam grain and a cluster of bubbles
@@ -135,9 +137,21 @@ window.coffeeCup = function (canvas) {
           float br = .09 + .24*hash(id+1.3);
           float cluster = (1.-smoothstep(.10,.34,length(p-vec2(.03,.05))));
           float bd = length(f-off*.45)-br;
-          float on = step(.58, rnd)*cluster;
+          float rv = smoothstep(.60,.97,fill);
+          float on = step(.58, rnd)*cluster*(1.-rv);
           k = mix(k, vec3(.93,.76,.50), on*(1.-smoothstep(0.,.06,abs(bd)))*.75);
           k += vec3(1.,.95,.85)*on*(1.-smoothstep(0.,.07,length(f-off*.45+br*.4)))*.65;
+          // her portrait forms in the crema: swirled at first, settling as the cup fills
+          if(hasFace > .5 && rv > 0.){
+            vec2 fp = rot((1.-rv)*(3.2*(1.-r)+1.4))*p;
+            fp += (1.-rv)*.22*vec2(fbm(p*3.+time*.2)-.5, fbm(p*3.+7.-time*.2)-.5);
+            vec2 uv = fp/.80*.5+.5;
+            float inside = 1.-smoothstep(.76,.80,length(fp));
+            float ink = texture2D(face, clamp(uv,0.,1.)).r*inside;
+            float foamZone = 1.-smoothstep(.66,.83,r);
+            k = mix(k, vec3(.90,.76,.55)*(.96+.08*noise(p*30.)), rv*.80*foamZone);
+            k = mix(k, vec3(.29,.14,.045), ink*rv*.93);
+          }
           // pouring ripples
           float pouring = smoothstep(.0,.10,fill)*(1.-smoothstep(.55,.95,fill));
           k *= 1. + .11*sin(r*48.-time*9.)*pouring*exp(-r*2.2);
@@ -152,7 +166,7 @@ window.coffeeCup = function (canvas) {
           // haze of steam once the cup is full
           float st = smoothstep(.70,1.,fill);
           float s1 = fbm(vec2(p.x*2.6 + fbm(p*2.+time*.18)*1.4, p.y*1.7 + time*.30));
-          k = mix(k, vec3(1.,.97,.93), smoothstep(.56,.84,s1)*.22*st*(1.-smoothstep(.2,.8,r)));
+          k = mix(k, vec3(1.,.97,.93), smoothstep(.56,.84,s1)*.10*st*(1.-smoothstep(.2,.8,r)));
           c = mix(c, k, ca);
         }
       }
@@ -192,7 +206,24 @@ window.coffeeCup = function (canvas) {
   gl.enableVertexAttribArray(a);
   gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
   const U = {};
-  ['res', 'ang', 'fill', 'lit', 'time'].forEach(n => (U[n] = gl.getUniformLocation(prog, n)));
+  ['res', 'ang', 'fill', 'lit', 'time', 'hasFace', 'face'].forEach(n => (U[n] = gl.getUniformLocation(prog, n)));
+  gl.uniform1f(U.hasFace, 0);
+  if (faceUrl) {
+    const tex = gl.createTexture();
+    const img = new Image();
+    img.onload = () => {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(U.face, 0);
+      gl.uniform1f(U.hasFace, 1);
+    };
+    img.src = faceUrl;
+  }
 
   return {
     draw(angle, fill, lit, time) {
